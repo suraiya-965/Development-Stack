@@ -28,8 +28,8 @@ const AvailableTech = ({ technologyData }: AvailableTechProps) => {
       
     </h2>
     <p>{technology.description}</p>
-    <div className="card-actions justify-center">
-      <div className="badge ">Fashion</div>
+    <div className="flex justify-between">
+      <div className="badge ">{technology.category}</div>
       <div className="badge ">Products</div>
        <div className="badge  "><FaRegStar className="text-yellow-400" /> {technology.rating}</div>
       

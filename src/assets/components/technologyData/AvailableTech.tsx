@@ -11,7 +11,9 @@ const AvailableTech = ({ technologyData }: AvailableTechProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {technologyData.map((technology) => (
-        <div className="card bg-base-100 w-full shadow-sm h-full">
+        
+        <div  key={technology.id}
+         className="card bg-base-100 w-full shadow-sm h-full">
          <div className="flex justify-between px-4 mt-4">
           <figure className="justify-start px-4">
             <img

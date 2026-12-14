@@ -4,8 +4,8 @@ import { FaAlignJustify } from "react-icons/fa";
 
 const Navbar = () => {
   return (
-    <nav className="w-full bg-white">
-      <div className="max-w-[1280px] h-[80px] mx-auto px-6 flex items-center justify-between">
+   <nav className="w-full bg-white sticky top-0 z-50 shadow-sm">
+      <div className="max-w-[1200px] h-[80px] mx-auto px-6 flex items-center justify-between">
 
         {/* Mobile Menu */}
         <div className="xl:hidden">

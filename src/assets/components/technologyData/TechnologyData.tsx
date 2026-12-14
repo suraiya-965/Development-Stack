@@ -2,36 +2,63 @@
 import { use, useState } from "react";
 import type { Technology } from "../../../types/technoTypes";
 import AvailableTech from "./AvailableTech";
+import { toast } from "react-toastify";
 
 interface TechnologyDataProps {
   technologyPromise: Promise<Technology[]>;
 }
 
-const TechnologyData = ({ technologyPromise }: TechnologyDataProps) => {
+const TechnologyData = ({
+  technologyPromise,
+}: TechnologyDataProps) => {
+
   const technologyData = use(technologyPromise);
 
   const [selectedTech, setSelectedTech] = useState<Technology[]>([]);
 
+  // Add Technology to Stack
   const handleAddToStack = (technology: Technology) => {
-    setSelectedTech((prev) => {
-      const alreadyExists = prev.some(
-        (item) => item.id === technology.id
-      );
 
-      if (alreadyExists) return prev;
-
-      return [...prev, technology];
-    });
-  };
-
-  const handleRemove = (id: string) => {
-    setSelectedTech((prev) =>
-      prev.filter((technology) => technology.id !== id)
+    const alreadyExists = selectedTech.some(
+      (item) => item.id === technology.id
     );
+
+    if (alreadyExists) {
+      toast.warning("Already added to your stack!");
+      return;
+    }
+
+    setSelectedTech((prev) => [...prev, technology]);
+
+    toast.success(`${technology.name} added successfully!`);
   };
 
+  // Remove Single Technology
+  const handleRemove = (id: string) => {
+
+    const technology = selectedTech.find(
+      (item) => item.id === id
+    );
+
+    setSelectedTech((prev) =>
+      prev.filter((item) => item.id !== id)
+    );
+
+    if (technology) {
+      toast.info(`${technology.name} removed from your stack!`);
+    }
+  };
+
+  // Remove All Technologies
   const handleRemoveAll = () => {
+
+    if (selectedTech.length === 0) {
+      return;
+    }
+
     setSelectedTech([]);
+
+    toast.success("All technologies removed!");
   };
 
   return (
@@ -85,6 +112,7 @@ const TechnologyData = ({ technologyPromise }: TechnologyDataProps) => {
                       key={technology.id}
                       className="flex items-center justify-between gap-2 border border-base-200 rounded-xl p-3"
                     >
+
                       <div className="flex items-center gap-3 min-w-0">
 
                         <img
@@ -119,6 +147,7 @@ const TechnologyData = ({ technologyPromise }: TechnologyDataProps) => {
                 </div>
               )}
 
+              {/* Remove All Button */}
               {selectedTech.length > 0 && (
                 <button
                   onClick={handleRemoveAll}

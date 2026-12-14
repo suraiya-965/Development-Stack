@@ -11,7 +11,7 @@ const AvailableTech = ({ technologyData }: AvailableTechProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {technologyData.map((technology) => (
-        <div className="card bg-base-100 w-full shadow-sm ">
+        <div className="card bg-base-100 w-full shadow-sm h-full">
          <div className="flex justify-between px-4 mt-4">
           <figure className="justify-start px-4">
             <img
@@ -22,22 +22,36 @@ const AvailableTech = ({ technologyData }: AvailableTechProps) => {
           </figure>
           <div className="badge badge-secondary">{technology.badge}</div>
          </div>
-  <div className="card-body">
+  <div className="card-body flex flex-col gap-3">
     <h2 className="card-title ">
      {technology.name}
       
     </h2>
-    <p>{technology.description}</p>
-    <div className="flex justify-between">
-      <div className="badge ">{technology.category}</div>
-      <div className="badge ">Products</div>
-       <div className="badge  "><FaRegStar className="text-yellow-400" /> {technology.rating}</div>
-      
-      
-    </div>
-    <div>
-      <button className="btn btn-neutral w-full">Add to Stack</button>
-    </div>
+    <p className="text-sm min-h-[72px]">
+  {technology.description}
+</p>
+   <div className="grid grid-cols-[auto_1fr_auto] items-center gap-1">
+
+  <div className="badge badge-ghost text-xs px-2">
+    {technology.category}
+  </div>
+
+  <div className="badge badge-ghost text-xs px-2 justify-self-center">
+    {technology.difficulty}
+  </div>
+
+  <div className="badge badge-ghost text-xs px-2 gap-1">
+    <FaRegStar className="text-yellow-400 shrink-0" />
+    {technology.rating}
+  </div>
+
+</div>
+    <div className="mt-auto pt-3">
+  <button className="btn btn-neutral w-full">
+    Add to Stack
+  </button>
+
+</div>
   </div>
 </div>
       ))}
